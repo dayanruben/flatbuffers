@@ -114,3 +114,9 @@ Please see our [Security Policy](SECURITY.md) for reporting vulnerabilities.
    [stackoverflow.com]: http://stackoverflow.com/search?q=flatbuffers
    [landing page]: https://google.github.io/flatbuffers
    [LICENSE]: https://github.com/google/flatbuffers/blob/master/LICENSE
+
+## Fork dependency validation
+
+The JavaScript development tools use scoped pnpm security overrides, and the Bazel test fixture pins patched Lodash. Validate with pnpm 10 using `pnpm install --frozen-lockfile`, `pnpm compile`, and the TypeScript tests with a matching built `flatc`. The Go gRPC greeter examples require a currently patched Go 1.26 or newer toolchain and use gRPC 1.83.2 with patched HTTP/2 dependencies; run `go test ./...` in each of their three modules. These example toolchain requirements do not change the FlatBuffers Go runtime support policy.
+
+Forks retain build and test jobs, while package publication, release uploads, release provenance uploads and GitHub Pages deployment run only in `google/flatbuffers`.
